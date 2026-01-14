@@ -45,8 +45,9 @@ public class LibraryTest {
     public void testOneToOneRelation() {
         GenericDao<Reader> readerDao = new GenericDao<>(Reader.class);
         
-        Reader reader = new Reader("Ivan Ivanov");
-        LibraryCard card = new LibraryCard("BC-12345");
+        long timestamp = System.currentTimeMillis();
+        Reader reader = new Reader("Ivan Ivanov " + timestamp);
+        LibraryCard card = new LibraryCard("BC-Test-" + timestamp);
         
         reader.setLibraryCard(card);
         
@@ -55,7 +56,7 @@ public class LibraryTest {
         Reader savedReader = readerDao.findById(reader.getId());
         assertNotNull(savedReader);
         assertNotNull(savedReader.getLibraryCard());
-        assertEquals("BC-12345", savedReader.getLibraryCard().getCardNumber());
+        assertEquals("BC-Test-" + timestamp, savedReader.getLibraryCard().getCardNumber());
         assertEquals(savedReader.getName(), savedReader.getLibraryCard().getReader().getName());
     }
 

@@ -10,7 +10,11 @@ public class HibernateUtil {
         try {
             return new Configuration().configure().buildSessionFactory();
         } catch (Throwable ex) {
-            System.err.println("Initial SessionFactory creation failed." + ex);
+            System.err.println("Initial SessionFactory creation failed: " + ex.getMessage());
+            if (ex.getCause() != null) {
+                System.err.println("Caused by: " + ex.getCause().getMessage());
+            }
+            ex.printStackTrace();
             throw new ExceptionInInitializerError(ex);
         }
     }

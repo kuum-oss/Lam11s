@@ -17,24 +17,26 @@ public class Main {
             Author author = new Author("Taras Shevchenko");
             Book book1 = new Book("Kobzar");
             author.addBook(book1);
-            authorDao.save(author);
+            author = authorDao.save(author);
+            book1 = author.getBooks().get(0); // get managed book
             System.out.println("Saved author with id: " + author.getId());
 
             // 2. OneToOne
-            Reader reader = new Reader("Ivan Ivanov");
-            LibraryCard card = new LibraryCard("BC-12345");
+            long timestamp = System.currentTimeMillis();
+            Reader reader = new Reader("Ivan Ivanov " + timestamp);
+            LibraryCard card = new LibraryCard("BC-" + timestamp);
             reader.setLibraryCard(card);
-            readerDao.save(reader);
+            reader = readerDao.save(reader);
             System.out.println("Saved reader with id: " + reader.getId());
 
             // 3. ManyToMany
             Book book2 = new Book("Haidamaky");
             author.addBook(book2);
-            authorDao.update(author);
+            author = authorDao.save(author); // use save (merge) instead of update for safer state management
 
             reader.addBook(book1);
             reader.addBook(book2);
-            readerDao.update(reader);
+            readerDao.save(reader); // use save (merge) instead of update
             System.out.println("ManyToMany links updated.");
 
             System.out.println("Hibernate Check Completed Successfully!");
